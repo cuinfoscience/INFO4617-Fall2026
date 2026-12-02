@@ -17,7 +17,7 @@ When a rule here conflicts with getting the key to run from a cloud machine, the
 ## The week
 
 - **Monday, Wednesday and Friday** are one lab in three parts, one a day: about 135 minutes in all, Monday's 50, Wednesday's 50, and Friday's first 35. The instructor writes the code on screen and students write it in their copy. If a day ends mid-part, the next day finishes it first.
-- **Before week 11** the week was different. In week 10, Monday was a lecture, and the lab ran over Wednesday and Friday, about 85 minutes in all. The labs for weeks 1–10 are written to that two-day form.
+- **Before week 11** the week was different. In week 10, Monday was a lecture, and the lab ran over Wednesday and Friday, about 85 minutes in all. The labs for weeks 1–10 were first written to that two-day form, and were rebuilt for the next offering by 2026-11-18: weeks 4–10 in three parts, one a day, weeks 2 and 3 in two parts (Wednesday and Friday, after Monday's lecture), and week 1, which meets on Friday only, in one part with the rest after class.
 - **Friday's last 15 minutes** were the textbook-revision block in weeks 2–10. In weeks 11–13 they are work on that week's project-portfolio checkpoint (week 14 of fall 2026 has none, so its 15 minutes go to the presentation slides) (`docs/course-facts.md`, "Weeks 10–14 of Textbook Revisions", says what each is and when it's due; decided 2026-11-02). The lab's last cell says which.
 - **What students submit** is the chapter's **Recommended Exercises**, in the chapter's companion notebook, due the Sunday after the lab (graded under Notebook Labs, 30%). The lab itself isn't turned in.
 
