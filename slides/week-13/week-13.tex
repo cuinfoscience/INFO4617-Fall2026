@@ -1339,7 +1339,7 @@ with_schema = (
 \begin{frame}{Today: Part 3, how far a text moved}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            On Friday the model read one page that we chose. Today: how far did each year's Wikipedia lead move from today's?
+            In Part~2 the model read one page that we chose. Today: how far did each year's Wikipedia lead move from today's?
 
             \medskip
             An \textbf{embedding} turns a passage into a list of numbers. Passages about the same thing get similar numbers. (The chapter also uses them to search.)
@@ -1618,7 +1618,7 @@ sentences = [
 \begin{frame}[fragile]{Step 12: one small request}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Send all four to the embeddings endpoint in one request. Look before you read: print \texttt{error} first, as on Wednesday.
+            Send all four to the embeddings endpoint in one request. Look before you read: print \texttt{error} first, as in Part~2.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -1917,7 +1917,7 @@ tool_body = {
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
-# Send it as on Wednesday
+# Send it as in Part 2
 tool_response = requests.post(...).json()
 # The answer is a tool call: a name and arguments
 message = tool_response["choices"][0]["message"]
