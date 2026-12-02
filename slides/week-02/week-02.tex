@@ -770,7 +770,7 @@ print(rp.can_fetch("*", home))
 import requests
 from urllib.robotparser import RobotFileParser
 
-HEADERS = {"User-Agent": "WebDataScience/1.0 (INFO 4617; you@colorado.edu)"}
+HEADERS = {"User-Agent": "WebDataScience/1.0 (INFO 4617; your-email@colorado.edu)"}
 text = requests.get("https://en.wikipedia.org/robots.txt",
                     headers=HEADERS).text
 
@@ -1206,7 +1206,7 @@ import requests, time
 def responsible_get(url, headers=None, delay=1.0):
     """GET with responsible defaults: identify, rate-limit, fail loudly."""
     default_headers = {
-        "User-Agent": "WebDataScience/1.0 (INFO 4617; you@colorado.edu)"}
+        "User-Agent": "WebDataScience/1.0 (INFO 4617; your-email@colorado.edu)"}
     if headers:
         default_headers.update(headers)
     try:

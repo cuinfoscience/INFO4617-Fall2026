@@ -66,12 +66,22 @@
 \setbeamercolor{block body alerted}{fg=black, bg=cugold!10}
 
 % ------------------------------------------------------------------ footline
+% The theme makes each \section's divider a frame with `noframenumbering`:
+% it isn't counted, so \insertframenumber there is still the frame before
+% it. Printing it gave every divider the same "N of M" as the frame before
+% (found by the student reviews of weeks 11-14; all fourteen decks did it).
+% A frame that isn't counted prints no number; the box stays, so nothing
+% else on the page moves.
+\makeatletter
 \setbeamertemplate{footline}{
   \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex,right]{footline}
-    {\footnotesize \insertframenumber{} of \inserttotalframenumber}
+    \ifbeamer@noframenumbering\else
+      {\footnotesize \insertframenumber{} of \inserttotalframenumber}%
+    \fi
     \hspace*{2ex}
   \end{beamercolorbox}
 }
+\makeatother
 
 % ------------------------------------------------------------------ helpers
 % \bottomcite{text} -- a small attribution/citation line, drawn at a fixed
