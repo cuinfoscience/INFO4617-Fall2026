@@ -1,8 +1,9 @@
 # Grading rules, as applied in Canvas
 
-The rules the instructor set while grading weeks 2–9 on 2026-10-23, and the
-rubrics set up then for the rest of the semester, so later weeks are graded
-the same way. `course-facts.md` lists where each rule is also
+The rules the instructor set while grading weeks 2–9 on 2026-10-23, the
+rubrics set up then for the rest of the semester, and the decisions made in the
+weekly grading sweeps through 2026-12-02, so later work is graded the same
+way. `course-facts.md` lists where each rule is also
 written; when a rule changes, change it here and there in the same pull
 request. Canvas comments are one sentence each; where a submission needs more
 than one, they're joined into one comment.
@@ -25,13 +26,17 @@ section's definition of the plain case and its cells that print exceptions.
 Attendance is the daily note, a Google Form students fill in at the end of
 each class. It asks for the date (`Today is`) and a number announced in class.
 The notebook reads the form's CSV; the CSV stays out of the repository. This is
-how weeks 1–10 were graded in Canvas:
+how weeks 1–14 were graded in Canvas:
 
 - **One point per class held.** A class is held when it is a scheduled meeting
   day and its number was given. A cancelled class drops out of the week's
-  points.
+  points: week 13 had two classes, because Wednesday Nov 11's was cancelled.
+  Before a week is graded, its assignment's points are set to the classes
+  held; weeks 11–14 were created at 1 point and raised to 3, 3, 2, and 3.
 - **The number is the presence check.** Each day's number is the answer most
-  of that day's responses give. A response with another number earns nothing.
+  of that day's responses give. A response with another number earns nothing,
+  except that a number off by an obvious typo, such as a dropped digit, counts
+  (the instructor's decision, 2026-11-07).
 - **The day the form was sent decides the class.** A wrong `Today is`, such as
   the wrong year, doesn't matter when the form was sent that day.
 - **Late notes earn nothing.** A late note is sent on a later day but gives an
@@ -40,7 +45,16 @@ how weeks 1–10 were graded in Canvas:
 - **A response from an address other than `identikey@colorado.edu` counts once
   the instructor matches it to a student.** Students used personal and school
   addresses for about one response in eight in weeks 1–10. The notebook prints
-  these responses and doesn't match them.
+  these responses and doesn't match them. The instructor confirmed six such
+  matches this semester; they are student data, so they stay out of the
+  repository.
+- **Excused absences and accommodations are entered by hand.** An excused week
+  is posted at full credit, and the instructor raised some earlier weeks by hand
+  in Canvas. Those grades stand: a later check against the daily note lists
+  only new differences.
+- **Every earlier week is checked again.** Each grading pass compares every
+  posted week with the current daily note and lists any note added late,
+  edited, or removed, for the instructor to decide.
 
 ## Textbook Revisions, weeks 2–9 (1 point a week)
 
@@ -119,15 +133,44 @@ One-sentence comments, added where they apply:
   credit this week, but remember that Step 1 asks you to find three new PDFs
   from a government source rather than reusing the chapter's own files."
 
-From week 11, a lab with missing steps, unrun code, errors, or a thin
-interpretation earns full credit, with a comment saying what to fix. An upload
-of the wrong notebook (the in-class lab notebook instead of the chapter's
-companion notebook) earns 0, with a comment inviting a resubmission. The
-instructor decided this on 2026-11-02.
+### Decisions from week 11 on
+
+- **The rubric, biased toward full credit** (the instructor's rule,
+  2026-11-07): each criterion earns 2 unless there is unambiguous evidence it
+  was missed entirely, and then 0; partial work earns 2. This replaced the
+  practice of 2026-11-02, full credit with a comment for any incomplete lab.
+  Weeks 11–13 were graded this way, and so were the late and held labs of
+  weeks 5–9 graded after the rubric existed.
+- **The wrong notebook, or blank Recommended Exercises**, earns 0 with a
+  comment asking for the textbook's exercises:
+  - "Please resubmit the chapter N textbook exercises, the Recommended
+    Exercises at the end of the companion notebook ch-NN-name.ipynb exported
+    to HTML, rather than the in-class lab notebook."
+  - "The Recommended Exercises in this upload are still blank, so please
+    complete them in ch-NN-name.ipynb, export the notebook to HTML, and
+    resubmit it here."
+  A notebook that has the exercises' work inside the in-class notebook was
+  graded on that work (2026-11-07). A resubmission is graded against the rubric
+  when it arrives.
+- **An interpretation that is an unfilled template or code-generated prose**
+  (bracketed blanks left in, a note telling the reader to rewrite it, or text
+  built by code that never ran) earns 0 for the interpretation criterion, and
+  a lab whose code was mostly never run earns 0 for running it too: 6 of 10
+  (the instructor's decision, 2026-12-02). These are held for the instructor
+  first, as below.
+- **A setup failure the student couldn't fix**, such as a browser driver that
+  never started, earns full credit when the student ran what they could and
+  explained the rest (2026-12-02).
+- **Late labs.** A lab uploaded within 24 hours after the deadline counts as on
+  time, even when a 0 for no submission was already posted; regrade it. Labs
+  uploaded a few days late, after a 0 was posted, were credited in full without
+  the penalty (the instructor's decision, 2026-12-02); labs four to eight weeks
+  late got the capped 5-point penalty and its comment.
 
 Hold a submission for the instructor, ungraded, when it looks produced by an
-AI agent (notes addressed to a reader, results quoted that no output shows) or
-when a setup failure stopped the work.
+AI agent (notes addressed to a reader, results quoted that no output shows,
+template blanks left in) or when a setup failure stopped the work. The
+instructor then decides it, under the rules above.
 
 ## Portfolio checkpoints, weeks 11–13 (2 points a week)
 
@@ -149,9 +192,24 @@ week 14's lab on 2026-11-13, so there is nothing to grade for week 14.
 Week 11 was graded on the README and the proposal alone, as the instructor
 decided on 2026-11-02; the Canvas rubric's longer wording (title, name, summary,
 placeholder sections, and placeholders for the notebook, report, and `data/`)
-was left as it was. A link submitted after the deadline, or one repository
-submitted by two students, is listed for the instructor: the repository is
-still graded as it stood at the deadline.
+was left as it was.
+
+Weeks 12 and 13 were graded by reading each repository against the rubric with
+the same bias as the labs: 1 per criterion unless it is unambiguously missing.
+The notebook's automatic checks, which look for particular files, folders, and
+headings, are a first pass; a README that writes its sections as `Data:` lines,
+or keeps data outside `data/`, still meets the criterion.
+
+- **Graded as pushed by the deadline.** A link submitted after the deadline is
+  listed for the instructor, and the repository is graded as it stood at the
+  deadline. A link a few seconds late was not treated as late.
+- **Late pushes** are listed for the instructor. A push 9.5 hours late was
+  counted (2026-12-02); a repository created a week after week 11's deadline
+  earned 1, for its README, with no proposal.
+- **One repository submitted by two students**, project partners, earns each
+  of them the repository's score.
+- **A link to something other than the student's project**, such as a textbook
+  pull request, earns 0 until the student submits the project's link.
 
 Repos hold code and a small sample of the data; the full raw data stays out
 where terms of service, size, or personal information make sharing unwise, and
