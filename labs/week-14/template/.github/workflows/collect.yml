@@ -1,10 +1,12 @@
-# Run collector.py every hour on GitHub's computers, and commit the new rows.
+# Run collector.py on a schedule on GitHub's computers, and commit the new rows.
 name: Collect Boulder's hourly forecast
 
 on:
   schedule:
-    # Minute 17 of every hour, in UTC. GitHub may start a scheduled run some
-    # minutes late, and runs at minute 0 are the most often delayed.
+    # Scheduled for minute 17 of every hour, in UTC. GitHub doesn't promise to
+    # keep a schedule: a run may start late, or not at all (it ran the course's
+    # copy three or four times a day), and runs at minute 0 are the most often
+    # delayed.
     - cron: "17 * * * *"
   # Adds a "Run workflow" button on the Actions tab, to run it by hand.
   workflow_dispatch:
