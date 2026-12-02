@@ -345,6 +345,19 @@ for page in CHAPTER_PAGES:
     \end{columns}
 \end{frame}
 
+\begin{frame}{Step 1: read one site's terms}
+    \texttt{robots.txt} speaks to crawlers. A site's \textbf{terms of service} can say more. The loop printed \texttt{True} for The Numbers' chart page.
+
+    \medskip
+    Open The Numbers' Terms of Service in your browser. Read section~4, \textit{Automated Access, Scraping, and Bots}. You have two minutes.
+
+    \medskip
+    {\small \url{https://www.the-numbers.com/terms-of-service}}
+
+    \medskip
+    When \texttt{robots.txt} says yes and the terms say no, what do you do: in this lab, and in a project of your own?
+\end{frame}
+
 \begin{frame}[fragile]{Microsprint: another crawler}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
@@ -465,50 +478,25 @@ NUMBERS_URL = (
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 3: ask, as we ask Wikipedia}
+\begin{frame}[fragile]{Step 3: ask, with \texttt{HEADERS}}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            First with \texttt{WIKI\_HEADERS}, which names the library.
+            Ask with the User-Agent that names only us.
 
             \medskip
             Look first. Which status came back? What does the page say?
+
+            \medskip
+            Not a 200? A given cell loads a saved copy.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
-# Ask with the User-Agent that names the library
-wiki_ua_response = requests.get(
-    NUMBERS_URL,
-    headers=WIKI_HEADERS,
-)
-# Look first: the status, and 200 characters
-print(
-    wiki_ua_response.status_code,
-    wiki_ua_response.text[:200],
-)
-\end{lstlisting}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}[fragile]{Step 3: ask again, with \texttt{HEADERS}}
-    \begin{columns}[T]
-        \begin{column}{0.37\textwidth}
-            The same address, with the User-Agent that names only us.
-
-            \medskip
-            What changed in the answer? What is this server filtering on?
-
-            \medskip
-            Not a 200? The next cell loads a saved copy.
-        \end{column}
-        \begin{column}{0.6\textwidth}
-\begin{lstlisting}
-# Ask again, without the library's name
+# Ask, with the User-Agent that names us
 numbers_response = requests.get(
     NUMBERS_URL,
     headers=HEADERS,
 )
-# Look first
+# Look first: the status, and 200 characters
 print(
     numbers_response.status_code,
     numbers_response.text[:200],
@@ -516,6 +504,19 @@ print(
 \end{lstlisting}
         \end{column}
     \end{columns}
+\end{frame}
+
+\begin{frame}{Step 3: a refusal to read, not to send}
+    The Numbers doesn't answer every client. The key's run asked for this address with \texttt{WIKI\_HEADERS}, which ends with the library's name. The notebook prints the answer it got.
+
+    \medskip
+    Read it there. Don't send that request.
+
+    \medskip
+    The two requests differ only in how the User-Agent ends. What is this server filtering on?
+
+    \medskip
+    Why not send a request only to see it refused?
 \end{frame}
 
 \begin{frame}[fragile]{Step 3: how many tables?}
