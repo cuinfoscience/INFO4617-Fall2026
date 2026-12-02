@@ -822,10 +822,10 @@ print(
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: no User-Agent}
+\begin{frame}[fragile]{Step 8: without our User-Agent}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            The third request is for the article, without \texttt{HEADERS}.
+            The third request is for the article, without \texttt{HEADERS}. \texttt{requests} still sends a User-Agent: its own, \texttt{python-requests/2.x}.
 
             \medskip
             Read the body before you blame Wikipedia, as in week~3. What refused us, and what does it ask for?
@@ -1141,7 +1141,7 @@ print(one_day_data["items"][0])
             Without \texttt{HEADERS}, \texttt{requests} sends its own name, \texttt{python-requests/2.x}. Wikimedia refuses that name. Check it.
 
             \medskip
-            Is the answer the one Wednesday's request with no User-Agent got?
+            Is the answer the one Wednesday's request without \texttt{HEADERS} got?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[style=lab]
@@ -1183,7 +1183,7 @@ print(len(data["items"]))
 \begin{frame}{User-Agent spoofing}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            Every request so far has identified \emph{honestly} --- \texttt{WebDataScience/1.0 (you@colorado.edu)}. 
+            Every request so far has identified \emph{honestly} --- \texttt{WebDataScience/1.0 (your-email@colorado.edu)}. 
             
             \bigskip
             \textbf{Spoofing} means sending a \texttt{User-Agent} that claims to be a browser or device you are not.
