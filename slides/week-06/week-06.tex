@@ -173,7 +173,11 @@
 
             \bigskip
 
-            A perfect use case for \texttt{pd.read\_html()}.
+            A table like this is a perfect use case for \texttt{pd.read\_html()}.
+
+            \bigskip
+
+            But Box Office Mojo's \texttt{robots.txt} disallows our script (Step~1), so we never request this page. The lab reads the same kind of chart from The Numbers.
         \end{column}
         \begin{column}{0.35\textwidth}
             \centering
@@ -422,7 +426,7 @@ print(len(tiny_cells))
 \begin{frame}{Strategy 2 --- a table hiding among decoys}
     \begin{columns}
         \begin{column}{0.6\textwidth}
-            \url{https://www.the-numbers.com/box-office-chart/weekend/2026/09/18}
+            \url{https://www.the-numbers.com/box-office-chart/weekly/2018/12/28}
         
             The Numbers' weekly chart has the \textit{same kind} of data as Box Office Mojo, but its HTML ships \textbf{two} \texttt{<table>} elements
 
@@ -444,7 +448,7 @@ print(len(tiny_cells))
             Box Office Mojo said no in Step 1. The Numbers has the same week's chart, and said yes.
 
             \medskip
-            Strategy 2's frame showed a 2026 weekend. We use the week ending December 28, 2018, which the chapter prints.
+            We use the week ending December 28, 2018, which the chapter prints.
 
             \medskip
             The notebook writes the address on one line.
