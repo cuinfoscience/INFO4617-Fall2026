@@ -57,7 +57,7 @@ Two cautions:
 | 4 | Data Formats: XML and JSON | 2026-11-18, #208 at `7d62e42` (textbook `3f9cf2c`) | [`week-04.md`](week-04.md) |
 | 5 | Web Architecture and Protocols | 2026-11-17 and 18, #211 at `8ee384e` (textbook `3f9cf2c`) | [`week-05.md`](week-05.md) |
 | 6 | Parsing Static Web Pages | 2026-11-18, #206 at `21b478e` (textbook `3f9cf2c`) | [`week-06.md`](week-06.md) |
-| 7 | Archived Web Pages and the Wayback Machine | two of five reviews done (#207); the other three wait for the laptop run that makes the checkpoints (#197) | not yet |
+| 7 | Archived Web Pages and the Wayback Machine | 2026-12-02, `main` at `5778acb` (textbook `ce786f8`); the cells that need `web.archive.org` were read, not run, and the checkpoints aren't made yet (#197) | [`week-07.md`](week-07.md) |
 | 8 | Dynamic Web Pages with Selenium | 2026-11-17 and 18, #203 at `2cbbad7` (textbook `3f9cf2c`) | [`week-08.md`](week-08.md) |
 | 9 | Extracting Data from PDFs | 2026-11-17 and 18, #204 at `50192aa` (textbook `3f9cf2c`) | [`week-09.md`](week-09.md) |
 | 10 | Introduction to APIs: Wikipedia | 2026-11-18, #205 at `ea4a699` (textbook `3f9cf2c`) | [`week-10.md`](week-10.md) |
