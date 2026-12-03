@@ -101,23 +101,36 @@ print(response.status_code)   # 200 means success
 print(len(response.text))     # characters of raw HTML
 ```
 
-Raw HTML is not yet data. An API returns JSON. You can put JSON directly into a
-DataFrame:
+Raw HTML is not yet data. An API returns JSON. Ask Wikipedia's pageviews API
+for one day, and look at what came back before you do anything with it:
+
+```python
+article = "University_of_Colorado_Boulder"
+api = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article"
+url = f"{api}/en.wikipedia/all-access/all-agents/{article}/daily/20260101/20260101"
+
+response = requests.get(url, headers=headers)
+print(response.status_code, response.text[:200])
+```
+
+The setup is correct if this prints 200 and one line of data. If it prints
+429, your setup is still correct: Wikimedia is asking you to wait. Try once
+more in a minute, or go on. Lab 01 makes this request again.
+
+If it printed 200, put the JSON into a DataFrame. This checks that pandas is
+installed:
 
 ```python
 import pandas as pd
 
-article = "University_of_Colorado_Boulder"
-api = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article"
-url = f"{api}/en.wikipedia/all-access/all-agents/{article}/daily/20240101/20240131"
-headers = {"User-Agent": "WebDataScience/1.0 (your-email@colorado.edu)"}
-
-data = requests.get(url, headers=headers).json()   # JSON -> dict
-df = pd.DataFrame(data["items"])                   # list of dicts -> DataFrame
-df.head()
+data = response.json()             # JSON -> dict
+df = pd.DataFrame(data["items"])   # list of dicts -> DataFrame
+df
 ```
 
-The setup is correct if you get a DataFrame with dates and view counts.
+You get a table with one row: the date and the view count. A
+`JSONDecodeError` here means that the request before it did not print 200.
+It does not mean that pandas or your setup is broken.
 
 The `User-Agent` header tells the server who sends the request. Put your own
 e-mail address in it. Wikipedia refuses a request that does not identify its
@@ -208,6 +221,10 @@ probably uses a different kernel than the environment. In the notebook, run
 **`ConnectionError` or a 403 error** — make sure that you have a network
 connection. Also make sure that you included the `User-Agent` header. Some
 servers refuse requests that do not identify the sender.
+
+**A 429 status, or `JSONDecodeError`** — the server asks you to wait. Your
+setup is correct. Wait a minute, then run the request again. A 429 has no
+JSON in it, so `.json()` stops with `JSONDecodeError`.
 
 **No laptop, or you cannot install the software?** Tell me immediately. We will
 arrange an accommodation. Do not wait until an assignment is due.
