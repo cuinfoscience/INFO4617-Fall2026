@@ -1,0 +1,94 @@
+{
+  "what": "The Wayback Machine availability API's answers to the eight requests of lab 03's Step 8, in the step's order: CrowdTangle near 1 January 2020, an address nobody archived, the latest capture of two addresses, and CrowdTangle near four dates.",
+  "asked": "2026-12-03 01:52 UTC",
+  "asked_from": "a cloud machine",
+  "api": "https://archive.org/wayback/available",
+  "answers": [
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20200103071533/https://www.crowdtangle.com/",
+          "timestamp": "20200103071533"
+        }
+      },
+      "timestamp": "20200101"
+    },
+    {
+      "url": "no-such-site.example",
+      "archived_snapshots": {}
+    },
+    {
+      "url": "api.pushshift.io",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20230525131046/https://api.pushshift.io/",
+          "timestamp": "20230525131046"
+        }
+      }
+    },
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20240814023608/https://www.crowdtangle.com/",
+          "timestamp": "20240814023608"
+        }
+      }
+    },
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20240102062617/https://www.crowdtangle.com/",
+          "timestamp": "20240102062617"
+        }
+      },
+      "timestamp": "20240101"
+    },
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20240802151503/https://crowdtangle.com/",
+          "timestamp": "20240802151503"
+        }
+      },
+      "timestamp": "20240801"
+    },
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20240814023608/https://www.crowdtangle.com/",
+          "timestamp": "20240814023608"
+        }
+      },
+      "timestamp": "20241201"
+    },
+    {
+      "url": "www.crowdtangle.com",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20240814023608/https://www.crowdtangle.com/",
+          "timestamp": "20240814023608"
+        }
+      },
+      "timestamp": "20250601"
+    }
+  ]
+}
