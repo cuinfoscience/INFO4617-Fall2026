@@ -817,9 +817,9 @@
             \begin{itemize}\small
                 \item I write the code on screen, and you write it in your copy
                 \item Put \textbf{your} email in \texttt{CLIENT} in Step 0
-                \item Today: Part 1, Steps 0--5. No key, no account
+                \item Today: Part 1, Steps 0--6. No key, no account
                 \item Its three microsprints are after class
-                \item Friday: Part 2 starts at Step 6, its own setup step
+                \item Friday: Part 2 starts at Step 7, its own setup step
             \end{itemize}
         \end{column}
         \begin{column}{0.4\textwidth}
@@ -986,7 +986,7 @@ print(x_twitter.text[:200])
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 3: a status code becomes a word}
+\begin{frame}[fragile]{Step 4: a status code becomes a word}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{VERDICTS} is the chapter's dictionary. \texttt{.get()} looks a code up. Its second argument is the answer for a code that isn't listed.
@@ -1017,7 +1017,7 @@ print(VERDICTS.get(404, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}{Step 4: all eight, in one table}
+\begin{frame}{Step 5: all eight, in one table}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
             A given loop asks seven of the eight targets what you asked two, and keeps one row for each answer. Reddit's row is Step 2's saved answer.
@@ -1085,7 +1085,7 @@ print(VERDICTS.get(404, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 5: who refused?}
+\begin{frame}[fragile]{Step 6: who refused?}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Did Reddit refuse the key's request, or did something on the way? \texttt{server} names the software that answered. \texttt{via} names the proxies it passed through.
@@ -1177,7 +1177,7 @@ print(reddit_saved["body_start"])
 % =========================================================================
 
 
-% The lab's Part 2 (labs/week-03/lab-03-key.ipynb, Steps 6-9 and the after-class Mastodon step), added 2026-11-17 for the next
+% The lab's Part 2 (labs/week-03/lab-03-key.ipynb, Steps 7-11 and the after-class Mastodon step; numbered 6-9 until 2026-12-03), added 2026-11-17 for the next
 % offering: one listing a frame, the given cells described on their step's frame.
 \begin{frame}{Today: Lab 03, Part 2}
     \begin{columns}[T]
@@ -1191,16 +1191,16 @@ print(reddit_saved["body_start"])
             After class: who answers for Mastodon, when there is no single Mastodon?
         \end{column}
         \begin{column}{0.35\textwidth}
-            \textbf{Start at Step 6}\\[2pt]
+            \textbf{Start at Step 7}\\[2pt]
             {\footnotesize Open \texttt{lab-03.ipynb}. Put your email in \texttt{CLIENT}. Run the two given cells: the setup, and a saved copy of Wednesday's table.\par}
             \medskip
             \textbf{Today}\\[2pt]
-            {\footnotesize Part 2, Steps 6--9. Then textbook revisions. The Mastodon step is after class.\par}
+            {\footnotesize Part 2, Steps 7--11. Then textbook revisions. The Mastodon step is after class.\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 7: one retired endpoint by hand}
+\begin{frame}[fragile]{Step 8: one retired endpoint by hand}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{RETIRED} and \texttt{CAUSES} are given: three retired endpoints, and the chapter's names for how each refuses.
@@ -1209,7 +1209,7 @@ print(reddit_saved["body_start"])
             Pushshift was Reddit's research archive. Does it still answer?
 
             \medskip
-            A given loop asks all three inside a \texttt{try}; CrowdTangle's host only for its \texttt{robots.txt}. What can a dead host do that no status code shows?
+            In Step 9, a given loop asks all three inside a \texttt{try}; CrowdTangle's host only for its \texttt{robots.txt}. What can a dead host do that no status code shows?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1250,7 +1250,7 @@ print(CAUSES.get(pushshift.status_code, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: one address, near one date}
+\begin{frame}[fragile]{Step 10: one address, near one date}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             The Wayback Machine's availability API takes a \texttt{url} and a \texttt{timestamp}, digits only. It answers with the closest capture it holds.
@@ -1274,7 +1274,7 @@ wayback_params = {
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: the whole answer first}
+\begin{frame}[fragile]{Step 10: the whole answer first}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Send it, and print the answer before reading into it.
@@ -1298,7 +1298,7 @@ print(capture.text[:300])
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: read into it, one level at a time}
+\begin{frame}[fragile]{Step 10: read into it, one level at a time}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{"error"} is \texttt{None} unless the archive's own lookup failed: then send the request again. The closest capture is two keys down. Its \texttt{status} is the code the archive received that day: 200 in every answer we have seen.
@@ -1323,7 +1323,7 @@ print(closest["timestamp"], closest["status"])
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: an address nobody archived}
+\begin{frame}[fragile]{Step 10: an address nobody archived}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{.example} is reserved, so no such site exists. What status do you expect? What is in \texttt{archived\_snapshots}?
