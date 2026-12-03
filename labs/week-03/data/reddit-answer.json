@@ -1,0 +1,14 @@
+{
+  "what": "What www.reddit.com answered one request with no credentials, as the key of lab 03 printed it. Only what was printed was kept: the status, three headers, and the first 120 characters of the body.",
+  "request": "GET https://www.reddit.com/r/python/hot.json?limit=1",
+  "asked": "2026-10-21 21:56 UTC",
+  "asked_from": "a cloud machine, with the course's named User-Agent",
+  "source": "labs/week-03/lab-03-key.ipynb at commit f4714b3, the output of the cell that requested TARGETS[\"Reddit\"]",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html",
+    "server": "snooserv",
+    "via": "1.1 varnish"
+  },
+  "body_start": "<body class=theme-beta><div><style>.theme-light,:root{--rem360:22.5rem;--rem320:20rem;--rem192:12rem;--rem144:9rem;--rem"
+}

@@ -817,9 +817,9 @@
             \begin{itemize}\small
                 \item I write the code on screen, and you write it in your copy
                 \item Put \textbf{your} email in \texttt{CLIENT} in Step 0
-                \item Today: Part 1, Steps 0--5. No key, no account
+                \item Today: Part 1, Steps 0--6. No key, no account
                 \item Its three microsprints are after class
-                \item Friday: Part 2 starts at Step 6, its own setup step
+                \item Friday: Part 2 starts at Step 7, its own setup step
             \end{itemize}
         \end{column}
         \begin{column}{0.4\textwidth}
@@ -914,28 +914,24 @@ print(len(ids))
 \begin{frame}[fragile]{Step 2: the same kind of question, to Reddit}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Reddit's public JSON was free from 2008 until 2023. Ask it for one post from r/python, and print the same three things.
+            We don't send this one. Reddit's \texttt{robots.txt} disallows every path, and its Data API Terms (2.8) allow access only with credentials Reddit issues. Read both in your browser.
 
             \medskip
-            Its \texttt{robots.txt} disallows every path. This is its documented API, asked once, by name: the Discuss box says why.
+            A given cell loads what Reddit answered the key's request on 21 October 2026. Print the same three things.
 
             \medskip
-            What did Hacker News send for each? What does Reddit send?
-
-            \medskip
-            Did you receive data?
+            What did Hacker News send for each? Did Reddit send data?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
-# Ask Reddit for one post from r/python
-reddit = requests.get(
-    "https://www.reddit.com/r/python/hot.json?limit=1",
-    headers=HEADERS,
-)
+# reddit_saved: Reddit's saved answer (a given cell)
 # The status, and what kind of body came back
-print(reddit.status_code, reddit.headers["content-type"])
+print(
+    reddit_saved["status"],
+    reddit_saved["headers"]["content-type"],
+)
 # The start of the body
-print(reddit.text[:80])
+print(reddit_saved["body_start"][:80])
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -990,7 +986,7 @@ print(x_twitter.text[:200])
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 3: a status code becomes a word}
+\begin{frame}[fragile]{Step 4: a status code becomes a word}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{VERDICTS} is the chapter's dictionary. \texttt{.get()} looks a code up. Its second argument is the answer for a code that isn't listed.
@@ -1021,16 +1017,16 @@ print(VERDICTS.get(404, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}{Step 4: all eight, in one table}
+\begin{frame}{Step 5: all eight, in one table}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            A given loop asks all eight targets what you asked two, and keeps one row for each answer.
+            A given loop asks seven of the eight targets what you asked two, and keeps one row for each answer. Reddit's row is Step 2's saved answer.
 
             \medskip
-            Five of the eight disallow automated clients in \texttt{robots.txt}. All eight are documented APIs, asked once, by name. Why is that fine?
+            Four of the seven disallow automated clients in \texttt{robots.txt}. All seven are documented APIs, asked once, by name. Why is that fine?
 
             \medskip
-            Find your two requests in the loop before you run it.
+            Find your two requests in the loop before you run it: the line that starts \texttt{response =}.
 
             \medskip
             Today a 403 is a row in the table, not an error.
@@ -1089,13 +1085,13 @@ print(VERDICTS.get(404, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 5: who refused?}
+\begin{frame}[fragile]{Step 6: who refused?}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Did Reddit refuse us, or did something between us and Reddit? \texttt{server} names the software that answered. \texttt{via} names the proxies it passed through.
+            Did Reddit refuse the key's request, or did something on the way? \texttt{server} names the software that answered. \texttt{via} names the proxies it passed through.
 
             \medskip
-            Who sent each answer? After class, a microsprint asks Wikipedia with no \texttt{headers}, and a given loop asks four hosts both ways.
+            Who sent each answer? After class, a microsprint asks Wikipedia with no \texttt{headers}, and a given loop asks three hosts both ways.
 
             \medskip
             {\scriptsize\textbf{Docs:} \href{https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server}{Server}, \href{https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Via}{Via}\par}
@@ -1105,11 +1101,11 @@ print(VERDICTS.get(404, "other"))
 # An answer that worked: who sent it?
 print(hn_item.headers.get("server"))
 print(hn_item.headers.get("via"))
-# The refusal: who sent it?
-print(reddit.headers.get("server"))
-print(reddit.headers.get("via"))
+# The saved refusal: who sent it?
+print(reddit_saved["headers"].get("server"))
+print(reddit_saved["headers"].get("via"))
 # A refusal often says who is refusing
-print(reddit.text[:120])
+print(reddit_saved["body_start"])
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1181,7 +1177,7 @@ print(reddit.text[:120])
 % =========================================================================
 
 
-% The lab's Part 2 (labs/week-03/lab-03-key.ipynb, Steps 6-9 and the after-class Mastodon step), added 2026-11-17 for the next
+% The lab's Part 2 (labs/week-03/lab-03-key.ipynb, Steps 7-11 and the after-class Mastodon step; numbered 6-9 until 2026-12-03), added 2026-11-17 for the next
 % offering: one listing a frame, the given cells described on their step's frame.
 \begin{frame}{Today: Lab 03, Part 2}
     \begin{columns}[T]
@@ -1195,16 +1191,16 @@ print(reddit.text[:120])
             After class: who answers for Mastodon, when there is no single Mastodon?
         \end{column}
         \begin{column}{0.35\textwidth}
-            \textbf{Start at Step 6}\\[2pt]
+            \textbf{Start at Step 7}\\[2pt]
             {\footnotesize Open \texttt{lab-03.ipynb}. Put your email in \texttt{CLIENT}. Run the two given cells: the setup, and a saved copy of Wednesday's table.\par}
             \medskip
             \textbf{Today}\\[2pt]
-            {\footnotesize Part 2, Steps 6--9. Then textbook revisions. The Mastodon step is after class.\par}
+            {\footnotesize Part 2, Steps 7--11. Then textbook revisions. The Mastodon step is after class.\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 7: one retired endpoint by hand}
+\begin{frame}[fragile]{Step 8: one retired endpoint by hand}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{RETIRED} and \texttt{CAUSES} are given: three retired endpoints, and the chapter's names for how each refuses.
@@ -1213,7 +1209,7 @@ print(reddit.text[:120])
             Pushshift was Reddit's research archive. Does it still answer?
 
             \medskip
-            A given loop asks all three inside a \texttt{try}. What can a dead host do that no status code shows?
+            In Step 9, a given loop asks all three inside a \texttt{try}; CrowdTangle's host only for its \texttt{robots.txt}. What can a dead host do that no status code shows?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1254,7 +1250,7 @@ print(CAUSES.get(pushshift.status_code, "other"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: one address, near one date}
+\begin{frame}[fragile]{Step 10: one address, near one date}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             The Wayback Machine's availability API takes a \texttt{url} and a \texttt{timestamp}, digits only. It answers with the closest capture it holds.
@@ -1278,10 +1274,10 @@ wayback_params = {
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: the whole answer first}
+\begin{frame}[fragile]{Step 10: the whole answer first}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Send it, and print the whole answer before reading into it.
+            Send it, and print the answer before reading into it.
 
             \medskip
             Where is the capture's date? Is it the date you asked for?
@@ -1294,18 +1290,18 @@ capture = requests.get(
     params=wayback_params,
     headers=HEADERS,
 )
-# The status, then the whole body
+# The status, then the start of the body
 print(capture.status_code)
-print(capture.text)
+print(capture.text[:300])
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: read into it, one level at a time}
+\begin{frame}[fragile]{Step 10: read into it, one level at a time}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            The closest capture is two keys down. Its \texttt{status} is the code the archive received that day. This API only answers with a capture that received a 200, so it never shows a redirect.
+            \texttt{"error"} is \texttt{None} unless the archive's own lookup failed: then send the request again. The closest capture is two keys down. Its \texttt{status} is the code the archive received that day: 200 in every answer we have seen.
 
             \medskip
             What would \texttt{snapshots["closest"]} do if \texttt{snapshots} were empty?
@@ -1314,6 +1310,8 @@ print(capture.text)
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
 # Read the body as JSON
 answer = capture.json()
+# None means the archive's lookup worked
+print(answer.get("error"))
 # One key down: the captures
 snapshots = answer["archived_snapshots"]
 print(snapshots)
@@ -1325,13 +1323,13 @@ print(closest["timestamp"], closest["status"])
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: an address nobody archived}
+\begin{frame}[fragile]{Step 10: an address nobody archived}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{.example} is reserved, so no such site exists. What status do you expect? What is in \texttt{archived\_snapshots}?
 
             \medskip
-            Two given loops follow: the most recent captures of Pushshift's and CrowdTangle's addresses, and CrowdTangle near the four dates of the microsprint. Each prints the answer's \texttt{"error"} too.
+            Two given loops follow: the most recent captures of Pushshift's and CrowdTangle's addresses, and CrowdTangle near the four dates of the microsprint. Each prints the answer's \texttt{"error"} too. A last given cell holds saved copies of all eight answers.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1367,7 +1365,7 @@ instance = requests.get(
     MASTODON + "instance",
     headers=HEADERS,
 )
-print(instance.status_code, instance.text[:200])
+print(instance.status_code, instance.text[:100])
 # Read it as JSON, then go down to the counts
 details = instance.json()
 print(details["stats"])
@@ -1386,7 +1384,7 @@ print(details["stats"]["user_count"])
             Does the server that just described itself answer this too?
 
             \medskip
-            A given loop asks six servers both questions, and a given plot shows which let us in.
+            A given loop asks six servers both questions, and a given plot shows which answered 200. Our request sets neither \texttt{local} nor \texttt{remote}.
 
             \medskip
             {\scriptsize\textbf{Docs:} \href{https://docs.joinmastodon.org/methods/timelines/\#public}{public timeline}\par}
