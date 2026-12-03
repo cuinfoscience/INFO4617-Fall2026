@@ -43,6 +43,11 @@
 % the course's copy three or four times a day. Frames say "scheduled" for the first and give the
 % second as what happened (instructor, 2026-11-13: keep the sparse schedule, and teach it). The
 % numbers are the key's run of 2026-11-17 and chapter 14's: labs/week-14/data/README.md.
+% After the audit of the lab (2026-12-03): the template's collector.py has two settings a student
+% sets, REPOSITORY (the contact in the User-Agent; no email is published) and LAST_DAY, and a
+% check of the forecast's form; collect.yml's commit step ends cleanly with no file. The course's
+% series is fall 2026's, November 13 to December 11, a few runs a day (from 1 to 4 in the key's
+% run of 2026-12-03); frames that copy those cells and sentences were brought to them.
 \begin{frame}{This week at a glance}
     \begin{center}
     \begin{tikzpicture}[node distance=0.35cm, >=stealth]
@@ -129,10 +134,10 @@
 \begin{frame}[fragile]{Step 0: set up}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            This cell is given. Put your email in \texttt{HEADERS}, and run it. In Step 4 it goes in a public repository, for good. Use an address you check and don't mind showing.
+            This cell is given. Put your email in \texttt{HEADERS}, and run it. It stays in your notebook. In Step 4, the public collector names its repository instead.
 
             \medskip
-            The NWS asks for no key. It asks every program to name itself and give a contact. Why send your email if nobody checks?
+            The NWS asks for no key. It requires a User-Agent that identifies the program. A contact, a website or an email, is optional. Why say who we are if nobody checks?
 
             \medskip
             {\scriptsize\textbf{Docs:} the NWS's \href{https://www.weather.gov/documentation/services-web-api}{API documentation}, Overview tab\par}
@@ -224,7 +229,7 @@ points_url = f"{nws_base}/points/40.015,-105.2705"
             Write \texttt{headers=} in full. Without it, the NWS answers 400.
 
             \medskip
-            Is the answer JSON? Which kind?
+            Is the answer JSON? Which kind? The notebook then prints the User-Agent that was sent: is it yours?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -305,8 +310,9 @@ print(
     grid["gridX"],
     grid["gridY"],
 )
-# The city nearest the square
-print(grid["relativeLocation"]["properties"]["city"])
+# The place nearest the square, and its city
+place = grid["relativeLocation"]["properties"]
+print(place["city"])
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -341,8 +347,9 @@ print(hourly_url)
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
 # The longitude first, by mistake
+swapped_url = f"{nws_base}/points/-105.2705,40.015"
 swapped_response = requests.get(
-    f"{nws_base}/points/-105.2705,40.015",
+    swapped_url,
     headers=HEADERS,
 )
 # The answer, as a dictionary
@@ -493,7 +500,7 @@ print(
             Which line would you change to collect another city's forecast?
 
             \medskip
-            In the file, \texttt{URL} is one string, on one line. The slide splits it to fit.
+            In the file, \texttt{URL} and \texttt{REPOSITORY} are each one string, on one line. The slide splits them to fit. The repository's address is the contact, so no email is published.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -502,9 +509,14 @@ URL = (
     "https://api.weather.gov/gridpoints/BOU/54,75/"
     "forecast/hourly"
 )
-# Name our program, and give your email
+# SET THIS: your GitHub user name
+REPOSITORY = (
+    "https://github.com/"
+    "YOUR-USER-NAME/boulder-forecast"
+)
+# Name our program, and where to find its owner
 HEADERS = {"User-Agent":
-           "WebDataScience/1.0 (your-email@colorado.edu)"}
+           f"WebDataScience/1.0 ({REPOSITORY})"}
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -517,6 +529,9 @@ HEADERS = {"User-Agent":
 
             \medskip
             Which column would you add? From which field of a period?
+
+            \medskip
+            You set \texttt{LAST\_DAY} in Step 4.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -530,8 +545,8 @@ FIELDS = [
     "temperature",
     ...  # four more
 ]
-# The last day to collect
-LAST_DAY = date(2026, 12, 11)
+# SET THIS: the last day to collect
+LAST_DAY = "YYYY-MM-DD"
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -540,7 +555,7 @@ LAST_DAY = date(2026, 12, 11)
 \begin{frame}[fragile]{collector.py: stop after the last day}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            After December 11, \texttt{main()} prints a line and stops before it asks.
+            Until the two settings are set, \texttt{main()} stops with a message. After the last day, it prints a line and stops before it asks.
 
             \medskip
             Why would a collector need a last day? Who would a forgotten one keep asking?
@@ -548,9 +563,14 @@ LAST_DAY = date(2026, 12, 11)
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
 def main():
+    # Stop if the settings were never set
+    if ("YOUR-USER-NAME" in REPOSITORY
+            or LAST_DAY == "YYYY-MM-DD"):
+        sys.exit("Set REPOSITORY and LAST_DAY ...")
     # After the last day, stop before asking
-    if datetime.now(timezone.utc).date() > LAST_DAY:
-        print("Collection ended on", LAST_DAY)
+    today = datetime.now(timezone.utc).date()
+    if today > date.fromisoformat(LAST_DAY):
+        print("Collection ended on", LAST_DAY, ...)
         return
     ...
 \end{lstlisting}
@@ -565,6 +585,9 @@ def main():
 
             \medskip
             Our notebook cells never use it. Why does a script that runs alone need it?
+
+            \medskip
+            The next lines of the file stop it, too, if \texttt{temperature} or \texttt{windSpeed} arrives as a dictionary, as the NWS says they one day will.
 
             \medskip
             {\scriptsize\textbf{Docs:} \href{https://requests.readthedocs.io/en/stable/api/\#requests.Response.raise_for_status}{raise\_for\_status()}\par}
@@ -731,7 +754,7 @@ if __name__ == "__main__":
         \begin{column}{0.6\textwidth}
             \begin{enumerate}\small\setcounter{enumi}{2}
                 \item Click \textbf{Add file}, then \textbf{Upload files}. Drag in \texttt{collector.py} and \texttt{README.md}. Click \textbf{Commit changes}.
-                \item Read this first. The repository is public, and its history keeps your address even if you change it later. Use an address you check and don't mind showing. Click \texttt{collector.py}, then the pencil. In \texttt{HEADERS}, type that address. Commit the change.
+                \item Click \texttt{collector.py}, then the pencil. In \texttt{REPOSITORY}, put your GitHub user name in place of \texttt{YOUR-USER-NAME}. In \texttt{LAST\_DAY}, put the last day to collect, as \texttt{"2027-05-07"}. Commit the change.
             \end{enumerate}
         \end{column}
         \begin{column}{0.35\textwidth}
@@ -900,12 +923,17 @@ jobs:
 
             \medskip
             If the collector fails, this step is skipped. What does your file look like then?
+
+            \medskip
+            With no file yet, the step's first line ends it without an error.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[language={}]
       # Commit the CSV, if any rows changed
       - name: Commit the new rows
         run: |
+          # No file yet: stop here, without an error
+          if [ ! -f forecasts.csv ]; then ...; exit 0; fi
           # Sign the commit as GitHub's bot
           git config user.name "github-actions[bot]"
           git config user.email "..."
@@ -962,7 +990,7 @@ jobs:
                 \item Click the \textbf{Code} tab. Find \texttt{forecasts.csv}, and the commit by \texttt{github-actions[bot]}. Click the file.
             \end{enumerate}
             \medskip
-            From now on it is scheduled every hour, until December 11. GitHub ran the course's copy three or four times a day, so your next run may come long after class.
+            From now on it is scheduled every hour, until your \texttt{LAST\_DAY}. In fall 2026 GitHub ran the course's copy a few times a day, so your next run may come long after class.
         \end{column}
         \begin{column}{0.35\textwidth}
             \textbf{Git scraping}\\[2pt]
@@ -977,7 +1005,7 @@ jobs:
             Open your \textbf{Actions} tab once. Each run is a line, with a green check or a red X. No new line for a day? Press \textbf{Run workflow} again.
 
             \medskip
-            The schedule asks for 48 runs by Friday's class. GitHub gave the course's copy three or four a day. How many do you expect?
+            The schedule asks for 48 runs by Friday's class. In fall 2026 GitHub gave the course's copy a few a day. How many do you expect?
         \end{column}
         \begin{column}{0.35\textwidth}
             \textbf{Friday}\\[2pt]
@@ -1035,10 +1063,11 @@ print(generated - updated)
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
+# raw, from Step 0's cell, starts the address:
+# "https://raw.githubusercontent.com/"
 # Your file's raw address, with your user name
 my_series = (
-    "https://raw.githubusercontent.com/"
-    "<you>/boulder-forecast/main/forecasts.csv"
+    raw + "<you>/boulder-forecast/main/forecasts.csv"
 )
 \end{lstlisting}
         \end{column}
@@ -1073,10 +1102,10 @@ my_forecasts.head()
 \begin{frame}{Today: Part 2, what the collector gathered}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            The course has had the same \texttt{collector.py} on an hourly schedule since November 13. GitHub ran it three or four times a day.
+            In fall 2026 the course ran this \texttt{collector.py} on an hourly schedule, from November 13 to December 11. GitHub ran it a few times a day.
 
             \medskip
-            Today we count how often the forecast changed and check that the collector is still running. Then we break a run on purpose. Step 9, one hour's forecast, is after class.
+            Today we count how often the forecast changed and check whether a collector is still running. Then we break a run on purpose. Step 9, one hour's forecast, is after class.
         \end{column}
         \begin{column}{0.35\textwidth}
             \textbf{Start at Step 7}\\[2pt]
@@ -1088,7 +1117,7 @@ my_forecasts.head()
 \begin{frame}[fragile]{Step 7: set up again}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            This cell is given. Put your email in \texttt{HEADERS}, the same address as on Wednesday, and run it.
+            This cell is given. Put your email in \texttt{HEADERS}, and run it.
 
             \medskip
             \texttt{matplotlib} is new today. Step 9, after class, draws a plot with it.
@@ -1113,7 +1142,7 @@ HEADERS = {"User-Agent":
             The same cell names two addresses.
 
             \medskip
-            \texttt{series} is the course's file. Its schedule says minute 17 of every hour. GitHub adds a run every few hours.
+            \texttt{series} is the course's file, from fall 2026. Its schedule said minute 17 of every hour. GitHub added a run every few hours, until December 11.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -1330,9 +1359,10 @@ run_times = pd.to_datetime(
 # From each run to the next, in hours
 gaps = run_times.diff().dropna()
 gap_hours = gaps.dt.total_seconds() / 3600
-print(gap_hours.round(1).tolist())
-# The longest gap
+print("first five:", gap_hours.round(1).tolist()[:5])
+# The longest gap, and the middle one
 print("longest gap:", round(gap_hours.max(), 1), "hours")
+print("median gap:", round(gap_hours.median(), 1), "hours")
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1341,17 +1371,20 @@ print("longest gap:", round(gap_hours.max(), 1), "hours")
 \begin{frame}[fragile]{Step 10: runs a day}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            The same cell counts the runs on each day, in UTC. The schedule asks for 24.
+            The same cell counts the runs on each day, in UTC, and prints the fewest and the most. The schedule asks for 24.
 
             \medskip
-            How many did GitHub make? The notebook counts them in one line.
+            How many did GitHub make?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
 # Each run's day, such as "Nov 13"
 run_days = run_times.dt.strftime("%b %d")
 # How many runs each day had
-print(run_days.value_counts(sort=False).to_dict())
+runs_a_day = run_days.value_counts(sort=False)
+# The fewest, and the most
+print("runs in one day: from",
+      runs_a_day.min(), "to", runs_a_day.max())
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1363,14 +1396,17 @@ print(run_days.value_counts(sort=False).to_dict())
             A \textbf{freshness check} asks how old the newest row is.
 
             \medskip
-            The longest gap between this collector's runs is a yardstick. Is the course's newest row older than that? What limit would you set?
+            The longest gap between this collector's runs is what we compare against. The course's collector stopped after December 11, 2026. Is its newest row older than that gap? What limit would you set?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
 # The newest run's time
-newest = pd.to_datetime(forecasts["collected_at"]).max()
-# That time, and how long ago it was
-print(newest, pd.Timestamp.now(tz="UTC") - newest)
+newest = run_times.max()
+# How long ago that was
+age = pd.Timestamp.now(tz="UTC") - newest
+# Both, the age to the minute
+print("newest run:", newest,
+      "| age:", age.round("min"))
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1383,22 +1419,23 @@ print(newest, pd.Timestamp.now(tz="UTC") - newest)
 
             \medskip
             Is it fresh? If not, where would you look first?
-
-            \medskip
-            The notebook reads the file and finds its newest run in one line.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
-# Your raw address, as on Wednesday
+# Your raw address, as in Step 6
 my_series = (
-    "https://raw.githubusercontent.com/"
-    "<you>/boulder-forecast/main/forecasts.csv"
+    raw + "<you>/boulder-forecast/main/forecasts.csv"
 )
 # Read your file
-my_rows = pd.read_csv(my_series)
+my_forecasts = pd.read_csv(my_series)
 # Its newest run, and how long ago it was
-my_newest = pd.to_datetime(my_rows["collected_at"]).max()
-print(my_newest, pd.Timestamp.now(tz="UTC") - my_newest)
+my_run_times = pd.to_datetime(
+    my_forecasts["collected_at"]
+)
+my_newest = my_run_times.max()
+my_age = pd.Timestamp.now(tz="UTC") - my_newest
+print("my newest run:", my_newest,
+      "| age:", my_age.round("min"))
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1407,20 +1444,23 @@ print(my_newest, pd.Timestamp.now(tz="UTC") - my_newest)
 \begin{frame}[fragile]{Step 10: is the forecast fresh?}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Rows can keep coming while \texttt{update\_time} stands still. Half a day without a change can be normal. In the chapter's copy, the oldest forecast a run saved was 10 hours 45 minutes old.
+            Rows can keep coming while \texttt{update\_time} stands still. Half a day without a change can be normal. In the chapter's copy, the first 18 runs, the oldest forecast a run saved was 10 hours 45 minutes old.
 
             \medskip
-            How long ago did the forecasters last change it? How old would you call stale? Where could this check run to warn you?
-
-            \medskip
-            The notebook prints this in one line.
+            In your own file, how long ago did the forecasters last change it? How old would you call stale? Where could this check run to warn you?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
 # When the forecasters last changed the forecast
-updated = pd.to_datetime(forecasts["update_time"]).max()
+my_updates = pd.to_datetime(
+    my_forecasts["update_time"]
+)
 # How long ago that was
-print(pd.Timestamp.now(tz="UTC") - updated)
+forecast_age = (
+    pd.Timestamp.now(tz="UTC") - my_updates.max()
+)
+print("newest forecast | age:",
+      forecast_age.round("min"))
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -1653,14 +1693,14 @@ PY=/path/to/webdata/bin/python3
             Every run forecasts the next six and a half days. So each hour is forecast by many runs.
 
             \medskip
-            Take noon on Wednesday, during Wednesday's class. How many runs forecast it?
+            Take noon on Wednesday, November 18, 2026, from the course's series. How many runs forecast it?
 
             \medskip
             The notebook picks these rows in one line.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
-# Noon on Wednesday, November 18, in Boulder's time
+# Noon on November 18, 2026, in Boulder's time
 noon = "2026-11-18T12:00:00-07:00"
 # True for each row that forecasts that hour
 is_noon = forecasts["start_time"] == noon
