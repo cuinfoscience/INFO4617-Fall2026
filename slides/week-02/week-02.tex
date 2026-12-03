@@ -558,7 +558,7 @@ print(os.getcwd())
             Each idea starts small enough to predict: one echo, five lines of rules, three lines that disagree. Then the New York Times.
 
             \medskip
-            Steps 0--5 fill the 50 minutes. The microsprints wait at the end of the part, for after class.
+            Steps 0--7 fill the 50 minutes. The microsprints wait at the end of the part, for after class.
         \end{column}
         \begin{column}{0.35\textwidth}
             \textbf{Where}\\[2pt]
@@ -568,7 +568,7 @@ print(os.getcwd())
             {\footnotesize The chapter's Recommended Exercises, in its companion notebook. Graded on good-faith attempt to complete rather than getting everything working.\par}
             \medskip
             \textbf{Error flavors}\\[2pt]
-            {\footnotesize Steps 1 and 5 are designed to break. A \texttt{NameError} after an error means an earlier cell failed: fix that one first. A cell that fails any other way may need a GitHub issue.\par}
+            {\footnotesize Steps 2 and 7 are designed to break. A \texttt{NameError} after an error means an earlier cell failed: fix that one first. A cell that fails any other way may need a GitHub issue.\par}
         \end{column}
     \end{columns}
 \end{frame}
@@ -576,7 +576,7 @@ print(os.getcwd())
 \begin{frame}[fragile]{Step 0: say who we are}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            A given cell imports what we need and prints your Python version. 3.14.5 or later (or 3.13.14) gives the key's answers.
+            A given cell imports what we need. Another checks whether your Python reads \texttt{robots.txt} by the current rules, and prints the answer.
 
             \medskip
             Then type the header every request will send: a name, a version, and a way to reach you. Use your own email.
@@ -603,31 +603,34 @@ print(HEADERS)
             With no headers, what will \texttt{requests} call itself? What changes with \texttt{HEADERS}?
 
             \medskip
+            A 429 means httpbin is limiting our shared address: read the key's output and go on.
+
+            \medskip
             {\scriptsize\textbf{Docs:} \href{https://httpbin.org/\#/Request_inspection/get_user_agent}{httpbin's \texttt{/user-agent}}\par}
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
 # Ask an echo service, with no headers
 plain = requests.get("https://httpbin.org/user-agent")
-print(plain.text)
+print(plain.status_code, plain.text)
 # The same request, with our header
 named = requests.get(
     "https://httpbin.org/user-agent",
     headers=HEADERS,
 )
-print(named.text)
+print(named.status_code, named.text)
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 1: no headers at all}
+\begin{frame}[fragile]{Step 2: a request with no name}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Week 1's article, asked for with no headers. What status code do you expect?
+            Week 1's article, asked for with no headers. What status code do you expect, and what will the text say?
 
             \medskip
-            The notebook writes the address in one line.
+            Wikimedia's User-Agent policy asks clients not to do this. We do it once here, on purpose. The notebook writes the address in one line.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -637,13 +640,13 @@ article = "University_of_Colorado_Boulder"
 bare = requests.get(
     "https://en.wikipedia.org/wiki/" + article,
 )
-print(bare.status_code)
+print(bare.status_code, bare.text[:200])
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 2: a robots.txt you can read whole}
+\begin{frame}[fragile]{Step 3: a robots.txt you can read whole}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             A \texttt{User-agent} line names the crawlers a group is for. \texttt{Disallow} gives a path they may not fetch. The group runs to the next \texttt{User-agent} line after its rules.
@@ -666,7 +669,7 @@ rules = [
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 2: predict, then ask}
+\begin{frame}[fragile]{Step 4: predict, then ask}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{parse()} takes a list of lines. \texttt{can\_fetch()} takes an agent and a URL.
@@ -675,7 +678,7 @@ rules = [
             Write down three answers before you run anything. The notebook asks one question a cell, with each URL in full.
 
             \medskip
-            {\scriptsize\textbf{Docs:} \href{https://docs.python.org/3/library/urllib.robotparser.html}{\texttt{urllib.robotparser}}\par}
+            {\scriptsize\textbf{Docs:} \href{https://docs.python.org/3.14/library/urllib.robotparser.html}{\texttt{urllib.robotparser}}\par}
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -692,7 +695,7 @@ print(tiny.can_fetch("GPTBot", site + "/about"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 3: the Times's robots.txt}
+\begin{frame}[fragile]{Step 5: the Times's robots.txt}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             The same kind of file, from a newsroom. How many lines would you guess?
@@ -716,13 +719,13 @@ print(len(lines))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 4: when two rules match}
+\begin{frame}[fragile]{Step 6: when two rules match}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            Both rules match \texttt{/svc/wordle}. Since Python 3.14.5 (and 3.13.14), the longest one wins. Before, the first one did, so the answers differ.
+            Both rules match \texttt{/svc/wordle}. By the standard, the longest one wins. A Python on older rules obeys the first one, so the answers differ.
 
             \medskip
-            Predict both answers. Which Python did Step 0 print? The notebook labels each answer.
+            Predict both answers. What did Step 0's check print? The notebook labels each answer.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -742,7 +745,7 @@ print(two_rules.can_fetch("*", site + "/svc/news"))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 4: ask about the Times}
+\begin{frame}[fragile]{Step 6: ask about the Times}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Parse the lines we already have. \texttt{"*"} is the group for every crawler the file doesn't name.
@@ -818,7 +821,7 @@ except urllib.error.HTTPError as err:
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 5: let \texttt{read()} fetch it}
+\begin{frame}[fragile]{Step 7: let \texttt{read()} fetch it}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Let the parser fetch Wikipedia's file itself, as most tutorials do.
@@ -834,13 +837,13 @@ wiki_rp = RobotFileParser(
 )
 wiki_rp.read()
 # Did it decide the whole site is closed?
-print(wiki_rp.disallow_all)
+print("disallow_all:", wiki_rp.disallow_all)
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 5: send \texttt{read()}'s User-Agent ourselves}
+\begin{frame}[fragile]{Step 7: send \texttt{read()}'s User-Agent ourselves}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             A given cell prints the headers \texttt{urllib} sends by default, which \texttt{read()} uses.
@@ -855,7 +858,7 @@ urllib_style = requests.get(
     "https://en.wikipedia.org/robots.txt",
     headers=urllib_headers,
 )
-print(urllib_style.status_code)
+print(urllib_style.status_code, urllib_style.text[:200])
 \end{lstlisting}
         \end{column}
     \end{columns}
@@ -984,7 +987,7 @@ for name, url in sites.items():
 \end{frame}
 
 % -------------------------------------------------------------------------
-% Lab Part 2 (labs/week-02/lab-02-key.ipynb, Steps 6--10), before the
+% Lab Part 2 (labs/week-02/lab-02-key.ipynb, Steps 8--15), before the
 % revision block
 % -------------------------------------------------------------------------
 
@@ -997,11 +1000,11 @@ for name, url in sites.items():
             Then two habits that go with every request from now on: a pause, and asking \texttt{robots.txt} before you send.
         \end{column}
         \begin{column}{0.35\textwidth}
-            \textbf{Start at Step 6}\\[2pt]
+            \textbf{Start at Step 8}\\[2pt]
             {\footnotesize Put your email in its setup cell; it prints \texttt{HEADERS}, so check it. The next given cell loads a saved copy of the Times's file, so Wednesday's kernel isn't needed. If that cell stops, ask.\par}
             \medskip
             \textbf{After class}\\[2pt]
-            {\footnotesize Steps 6--9 fill the 35 minutes. The microsprints and Step 10 wait at the end of the part.\par}
+            {\footnotesize Steps 8--14 fill the 35 minutes. The microsprints and Step 15 wait at the end of the part.\par}
         \end{column}
     \end{columns}
 \end{frame}
@@ -1034,10 +1037,13 @@ for name, url in sites.items():
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 6: one newsroom by hand}
+\begin{frame}[fragile]{Step 8: one newsroom by hand}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             The Colorado Sun's file, fetched the way we fetched the Times's.
+
+            \medskip
+            Print how it begins, too. A site can answer 200 with a page that isn't its \texttt{robots.txt}.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1046,19 +1052,19 @@ sun = requests.get(
     "https://coloradosun.com/robots.txt",
     headers=HEADERS,
 )
-print(sun.status_code)
+print(sun.status_code, sun.text[:60])
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 6: may GPTBot come in?}
+\begin{frame}[fragile]{Step 8: may GPTBot come in?}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Hand \texttt{parse()} the lines, not the text: given one string, it finds no rules and allows everything.
 
             \medskip
-            A given \texttt{crawler\_check()} repeats these moves for seven agents, and stops on any status but 200. A given loop runs it on six newsrooms.
+            In Step 9, a given \texttt{crawler\_check()} repeats these moves for seven agents. It stops on any status but 200, and on a 200 that isn't plain text. A given loop runs it on six newsrooms, and a given cell prints the notices their files open with.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1073,7 +1079,7 @@ print(sun_rp.can_fetch("GPTBot", home))
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 7: put a clock on a pause}
+\begin{frame}[fragile]{Step 10: put a clock on a pause}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             \texttt{time.time()} is the time now, in seconds. Two readings, subtracted, give the time between them.
@@ -1086,16 +1092,16 @@ print(sun_rp.can_fetch("GPTBot", home))
 # Read the clock, sleep, read it again
 start = time.time()
 time.sleep(2)
-print(time.time() - start)
+print(round(time.time() - start, 2))
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 7: a clock on one request}
+\begin{frame}[fragile]{Step 10: a clock on one request}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            A given \texttt{timed\_requests()} sends five requests with a pause after each. Given cells run it with a one-second pause and with none, and plot both.
+            First ask example.com for its \texttt{robots.txt}: a 404 means no file, and so no rules. In Step 11, a given \texttt{timed\_requests()} sends three requests with a pause after each. Given cells run it with a one-second and a two-second pause, and plot both.
 
             \medskip
             \texttt{None} from \texttt{crawl\_delay()}: does the Times not mind?
@@ -1103,23 +1109,23 @@ print(time.time() - start)
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
 # The same clock around one request
-start = time.time()
+before = time.time()
 requests.get("https://example.com/", headers=HEADERS)
-print(time.time() - start)
+print(round(time.time() - before, 2))
 # Does the Times ask for a pause?
-print(rp.crawl_delay("*"))
+print("crawl delay:", rp.crawl_delay("*"))
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: robots.txt says yes. Do we send?}
+\begin{frame}[fragile]{Step 12: robots.txt says yes. Do we send?}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
             Ask the Times's file about its technology section.
 
             \medskip
-            Then recall Step 3's notice: no automated collection without written permission. Which signal wins? We send the Times nothing.
+            Then recall Step 5's notice: no automated collection without written permission. Which signal wins? We send the Times nothing.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
@@ -1134,28 +1140,30 @@ print(
     \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Step 8: ask first, then send}
+\begin{frame}[fragile]{Step 13: ask first, then send}
     \begin{columns}[T]
         \begin{column}{0.37\textwidth}
-            A given cell parses Wikipedia's file into \texttt{wiki\_rules}. It allows articles, and names no AI crawler.
+            A given cell prints the \texttt{robots.txt} of Python's documentation and parses it into \texttt{docs\_rp}. It has no notice, and names no AI crawler.
 
             \medskip
             A given loop does this for three pages, skips any the file disallows, waits a second, and stops on any status but 200.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
-# Ask Wikipedia's rules, not the Times's
-article_url = "https://en.wikipedia.org/wiki/Robots.txt"
-print(wiki_rules.can_fetch("*", article_url))
+# Ask the documentation's rules, not the Times's
+doc_url = (
+    "https://docs.python.org/3.14/library/time.html"
+)
+print(docs_rp.can_fetch("*", doc_url))
 # It may: send it, with our header
-article = requests.get(article_url, headers=HEADERS)
-print(article.status_code)
+doc_page = requests.get(doc_url, headers=HEADERS)
+print(doc_page.status_code)
 \end{lstlisting}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{Step 9: five questions before you collect}
+\begin{frame}{Step 14: five questions before you collect}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
             Monday's framework, on what we collected this week: legality, consent, proportionality, privacy, server impact. One comment line each.
@@ -1165,12 +1173,12 @@ print(article.status_code)
         \end{column}
         \begin{column}{0.35\textwidth}
             \textbf{After class}\\[2pt]
-            {\footnotesize The four microsprints, then Step 10: what did we learn? Four questions, answered as comments.\par}
+            {\footnotesize The four microsprints, then Step 15: what did we learn? Four questions, answered as comments.\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-% Reading after class: lab Step 8 points to the chapter's responsible_get().
+% Reading after class: lab Step 13 points to the chapter's responsible_get().
 \begin{frame}[fragile]{After class: identify yourself, then slow down}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
