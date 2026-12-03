@@ -4,10 +4,12 @@ Each run adds one row per forecast hour to forecasts.csv: about 156 rows,
 covering the next six and a half days. Run it by hand with
     python collector.py
 or on a schedule with the GitHub Actions workflow in .github/workflows/.
+Before the first run, set REPOSITORY and LAST_DAY, below.
 """
 
 import csv
 import os
+import sys
 from datetime import date, datetime, timezone
 
 import requests
@@ -16,22 +18,30 @@ import requests
 # came from https://api.weather.gov/points/40.015,-105.2705 ("forecastHourly").
 URL = "https://api.weather.gov/gridpoints/BOU/54,75/forecast/hourly"
 
-# The NWS asks every program to name itself and give a way to reach its owner.
-HEADERS = {"User-Agent": "WebDataScience/1.0 (your-email@colorado.edu)"}
+# SET THIS: put your GitHub user name in place of YOUR-USER-NAME. The NWS
+# requires a User-Agent that identifies the program, and suggests a website
+# or an email so that it can reach you. This repository is that website.
+REPOSITORY = "https://github.com/YOUR-USER-NAME/boulder-forecast"
+HEADERS = {"User-Agent": f"WebDataScience/1.0 ({REPOSITORY})"}
 
 # Where the rows go, and the columns each row has, in order.
 FILE = "forecasts.csv"
 FIELDS = ["collected_at", "update_time", "start_time", "temperature",
           "precip_chance", "wind_speed", "wind_direction", "short_forecast"]
 
-# The last day to collect. After it, a run does nothing, so a copy left
-# running doesn't keep asking the NWS for a forecast nobody reads.
-LAST_DAY = date(2026, 12, 11)
+# SET THIS: the last day to collect, as "YYYY-MM-DD", such as "2027-05-07".
+# After it, a run does nothing, so a copy left running doesn't keep asking
+# the NWS for a forecast nobody reads.
+LAST_DAY = "YYYY-MM-DD"
 
 
 def main():
-    if datetime.now(timezone.utc).date() > LAST_DAY:
-        print("Collection ended on", LAST_DAY)
+    # Stop before asking if the two settings above were never set.
+    if "YOUR-USER-NAME" in REPOSITORY or LAST_DAY == "YYYY-MM-DD":
+        sys.exit("Set REPOSITORY and LAST_DAY at the top of collector.py; "
+                 "nothing was collected")
+    if datetime.now(timezone.utc).date() > date.fromisoformat(LAST_DAY):
+        print("Collection ended on", LAST_DAY, "(LAST_DAY); nothing was collected")
         return
 
     # Ask for the forecast. raise_for_status() stops the script with an error
@@ -39,6 +49,13 @@ def main():
     response = requests.get(URL, headers=HEADERS, timeout=30)
     response.raise_for_status()
     forecast = response.json()["properties"]
+
+    # The NWS plans to send "temperature" and "windSpeed" as dictionaries, in
+    # other units. Stop if it has, so the file never mixes the two forms.
+    first = forecast["periods"][0]
+    if isinstance(first["temperature"], dict) or isinstance(first["windSpeed"], dict):
+        sys.exit("The NWS changed the forecast's format; nothing was saved. "
+                 "Update collector.py, and start a new file")
 
     # When we collected it, and when the NWS last updated it.
     collected_at = datetime.now(timezone.utc).isoformat(timespec="seconds")

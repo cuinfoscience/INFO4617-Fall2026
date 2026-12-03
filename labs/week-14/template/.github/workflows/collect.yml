@@ -4,9 +4,9 @@ name: Collect Boulder's hourly forecast
 on:
   schedule:
     # Scheduled for minute 17 of every hour, in UTC. GitHub doesn't promise to
-    # keep a schedule: a run may start late, or not at all (it ran the course's
-    # copy three or four times a day), and runs at minute 0 are the most often
-    # delayed.
+    # keep a schedule: a run may start late, or not at all (in fall 2026 it ran
+    # the course's copy a few times a day), and runs at minute 0 are the most
+    # often delayed.
     - cron: "17 * * * *"
   # Adds a "Run workflow" button on the Actions tab, to run it by hand.
   workflow_dispatch:
@@ -14,6 +14,12 @@ on:
 # The commit step pushes to this repository, so the workflow needs write access.
 permissions:
   contents: write
+
+# One run at a time: a second run waits until the first has finished, so two
+# runs never push to the repository at once.
+concurrency:
+  group: collect
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -35,6 +41,8 @@ jobs:
 
       - name: Commit the new rows
         run: |
+          # No file yet (the collector saved nothing): stop here, without an error.
+          if [ ! -f forecasts.csv ]; then echo "No forecasts.csv yet: nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add forecasts.csv

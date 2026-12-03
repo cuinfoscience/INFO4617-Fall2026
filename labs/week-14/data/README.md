@@ -1,9 +1,10 @@
 # Boulder's hourly forecast, collected on an hourly schedule
 
 `forecasts.csv` is written by `.github/workflows/collect-boulder-forecast.yml`, which schedules
-`labs/week-14/template/collector.py` here for minute 17 of every hour (UTC) until December 11, 2026.
-GitHub doesn't run every scheduled time: in the first five days it started the workflow three or
-four times a day, 4 to 10.6 hours apart (see below). Each run appends one row per forecast hour from
+`labs/week-14/template/collector.py` here for minute 17 of every hour (UTC) until December 11, 2026,
+the collector's last day. After it the workflow's schedule is turned off and this file stays as it is
+(the instructor's decision of 2026-12-02). GitHub doesn't run every scheduled time: it started the
+workflow a few times a day, hours apart (see below). Each run appends one row per forecast hour from
 the National Weather Service's hourly forecast for Boulder, Colorado
 (`https://api.weather.gov/gridpoints/BOU/54,75/forecast/hourly`): about 156 rows.
 
@@ -21,8 +22,10 @@ The first run (156 rows, collected 2026-11-13T02:23Z) was made by hand, before t
 and the second (04:30Z) was started by hand too, a few minutes after the workflow reached `main` (04:22Z).
 The first run the schedule started came at 13:10Z, almost nine hours later. On 2026-11-17 the file held
 2,808 rows from 18 runs (2026-11-13T02:23Z to 2026-11-17T20:59Z), where a run every hour would have made
-about 115: 3 or 4 runs a day, the scheduled ones 4.0 to 10.6 hours apart (6.9 at the median) and 12 to
-54 minutes after minute 17. GitHub's documentation allows this: scheduled runs "can be delayed", and
+about 115: 3 or 4 runs a day, the scheduled ones 4.0 to 10.6 hours apart (6.9 at the median), at
+minutes spread across the hour. On 2026-12-02 it held 9,048 rows from 58 runs (to 2026-12-02T17:30Z):
+from 1 to 4 runs in a day, 2.1 to 20.2 hours apart (8.4 at the median), with 44 distinct forecasts.
+Those counts are not final: the file gains runs until December 11. GitHub's documentation allows this: scheduled runs "can be delayed", and
 under load "some queued jobs may be dropped"
 ([Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)).
 The instructor decided on 2026-11-13 to keep the schedule as it is, and week 14's lab and chapter 14 teach
