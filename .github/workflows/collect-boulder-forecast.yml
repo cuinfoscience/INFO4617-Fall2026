@@ -33,11 +33,15 @@ jobs:
 
       - run: pip install requests
 
-      # The template's collector names "your-email@colorado.edu"; the course's
-      # copy names the instructor, as the NWS asks.
+      # The template's collector has two settings a student sets: REPOSITORY,
+      # the contact in its User-Agent, and LAST_DAY. The course's copy keeps
+      # the User-Agent it has sent since 2026-11-13, which names the instructor,
+      # and stops after December 11, 2026. If either line stops matching the
+      # template, the collector stops with a message and this step fails.
       - name: Collect the forecast
         run: |
-          sed 's/your-email@colorado.edu/brian.keegan@colorado.edu/' ../template/collector.py > collector.py
+          sed -e 's|^REPOSITORY = .*|REPOSITORY = "brian.keegan@colorado.edu"|' \
+              -e 's|^LAST_DAY = .*|LAST_DAY = "2026-12-11"|' ../template/collector.py > collector.py
           python collector.py
           rm collector.py
 
