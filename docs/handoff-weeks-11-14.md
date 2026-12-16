@@ -1,5 +1,7 @@
 # Hand-off: weeks 11–14 and the Final Project
 
+> **Superseded (note added 2026-12-16).** This hand-off was written on 2026-10-23 and updated on 2026-11-01, mid-term. It is kept as a record and is not updated. Where the course stood at the end of the term is in [`wrap-up-fall-2026.md`](wrap-up-fall-2026.md), and what is still open, including this file's open items that were never closed, is in [`next-offering.md`](next-offering.md). In particular, the "49 cells to run from the instructor's laptop" below became 86 cells in 8 keys by the end of the term, and pull request #140 was merged on 2026-10-23.
+
 ## Roadmap for weeks 12–14 (updated 2026-11-01)
 
 **Done:**
