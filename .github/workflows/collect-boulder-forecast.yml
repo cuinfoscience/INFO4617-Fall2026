@@ -5,10 +5,12 @@
 # 2026-11-13.
 name: Collect Boulder's hourly forecast (week 14)
 
-# The schedule was turned off after December 11, 2026, the collector's last
-# day (the instructor's decision of 2026-12-02): without this, GitHub would go
-# on starting a run a few times a day that collects nothing. The series stays
-# in labs/week-14/data/forecasts.csv. To collect again for a new offering, put
+# The schedule was turned off on December 7, 2026, four days before the
+# collector's last day, December 11 (the instructor's decision of 2026-12-02
+# was to turn it off after that day): without this, GitHub would go on
+# starting a run a few times a day that collects nothing. The series, whose
+# last run is 2026-12-07T13:40Z, stays in labs/week-14/data/forecasts.csv. To
+# collect again for a new offering, put
 # these two lines back under "on:", and set the last day in the "Collect the
 # forecast" step below:
 #   schedule:
