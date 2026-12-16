@@ -1,6 +1,8 @@
 # Working in this repository (for coding agents)
 
-This repo holds INFO 4617's slides (`slides/`), handouts (`handouts/`), lab notebooks (`labs/`), the syllabus (`syllabus/`), the Canvas tooling (`canvas/`), and process documents (`docs/`). The textbook is a separate repository, `cuinfoscience/Web-Data-Science-Book`; the slides copy its code and figures. How a deck is built is in `slides/common/AUTHORING.md`. This file is about how to work. It came out of the 2026-10-16 AAR (`docs/aar/2026-10-16-weeks-06-09.md`, P0-1), because these rules had lived only in chat and in session summaries.
+This repo holds INFO 4617's slides (`slides/`), handouts (`handouts/`), lab notebooks (`labs/`), the syllabus (`syllabus/`), the Canvas tooling (`canvas/`), and process documents (`docs/`). The textbook is a separate repository, `cuinfoscience/Web-Data-Science-Book`; the slides copy its code and figures. How a deck is built is in `slides/common/AUTHORING.md`. **Fall 2026 is over, and the repository was archived in December 2026.** What is still to do, for whoever starts the next offering, is in [`docs/next-offering.md`](docs/next-offering.md); where the course stood is in [`docs/wrap-up-fall-2026.md`](docs/wrap-up-fall-2026.md). The rules below are unchanged, and some of their dates are fall 2026's.
+
+This file is about how to work. It came out of the 2026-10-16 AAR (`docs/aar/2026-10-16-weeks-06-09.md`, P0-1), because these rules had lived only in chat and in session summaries.
 
 ## Branches and pull requests
 
