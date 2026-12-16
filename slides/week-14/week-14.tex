@@ -46,8 +46,11 @@
 % After the audit of the lab (2026-12-03): the template's collector.py has two settings a student
 % sets, REPOSITORY (the contact in the User-Agent; no email is published) and LAST_DAY, and a
 % check of the forecast's form; collect.yml's commit step ends cleanly with no file. The course's
-% series is fall 2026's, November 13 to December 11, a few runs a day (from 1 to 4 in the key's
+% series is fall 2026's, November 13 to December 7, a few runs a day (from 1 to 4 in the key's
 % run of 2026-12-03); frames that copy those cells and sentences were brought to them.
+% The final series (2026-12-16): the collector's schedule was turned off on December 7, 2026, four
+% days before its LAST_DAY, so the frames say December 7. The key's run of 2026-12-16, on all 69
+% runs: at least 2.1 changes a day, 58 of 672 hourly requests, about one in twelve.
 \begin{frame}{This week at a glance}
     \begin{center}
     \begin{tikzpicture}[node distance=0.35cm, >=stealth]
@@ -1102,7 +1105,7 @@ my_forecasts.head()
 \begin{frame}{Today: Part 2, what the collector gathered}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            In fall 2026 the course ran this \texttt{collector.py} on an hourly schedule, from November 13 to December 11. GitHub ran it a few times a day.
+            In fall 2026 the course ran this \texttt{collector.py} on an hourly schedule, from November 13 to December 7. GitHub ran it a few times a day.
 
             \medskip
             Today we count how often the forecast changed and check whether a collector is still running. Then we break a run on purpose. Step 9, one hour's forecast, is after class.
@@ -1142,7 +1145,7 @@ HEADERS = {"User-Agent":
             The same cell names two addresses.
 
             \medskip
-            \texttt{series} is the course's file, from fall 2026. Its schedule said minute 17 of every hour. GitHub added a run every few hours, until December 11.
+            \texttt{series} is the course's file, from fall 2026. Its schedule said minute 17 of every hour. GitHub added a run every few hours, until December 7.
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
@@ -1330,7 +1333,7 @@ print(round(found_new / asked, 2), "of them")
 \begin{frame}{What a bot costs a server}
     \begin{columns}[T]
         \begin{column}{0.6\textwidth}
-            Step 8 counted at least two or three changes a day. Our schedule asks for 24 runs a day anyway: an hourly collector would find a new forecast in at least one request in ten, probably a little more.
+            Step 8 counted at least two changes a day. Our schedule asks for 24 runs a day anyway: an hourly collector would find a new forecast in at least one request in twelve, probably a little more.
 
             \medskip
             \texttt{Last-Modified} and \texttt{Cache-Control} say how new an answer is. Who pays for the requests that bring nothing new?
@@ -1396,7 +1399,7 @@ print("runs in one day: from",
             A \textbf{freshness check} asks how old the newest row is.
 
             \medskip
-            The longest gap between this collector's runs is what we compare against. The course's collector stopped after December 11, 2026. Is its newest row older than that gap? What limit would you set?
+            The longest gap between this collector's runs is what we compare against. The course's collector last ran on December 7, 2026. Is its newest row older than that gap? What limit would you set?
         \end{column}
         \begin{column}{0.6\textwidth}
 \begin{lstlisting}
